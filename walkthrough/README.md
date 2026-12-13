@@ -1,6 +1,6 @@
 # From a 4-D fMRI scan to BOLD–CSF coupling
 
-This guide runs the repository’s NIfTI command on a geometric phantom. It takes two masks and a 4-D image through signal extraction, filtering, censoring and lag estimation. The phantom contains an inverted signal delayed by **five frames**, so the expected BOLD–CSF lag is known before analysis. All images and measurements below come from synthetic data.
+This guide runs the repository’s NIfTI command on a geometric phantom. It takes two masks and a 4-D image through signal extraction, filtering, censoring and lag estimation. The phantom contains an inverted signal delayed by **five frames**, so the expected BOLD–CSF lag is known before analysis. All images and measurements below come from synthetic data. The acquired-data guides show the same analysis on measured signals. [Resting-state scan](acquired/README.md) · [Sleep and wake recordings](sleep-wake/README.md)
 
 ## 1. Select cortical gray matter and inferior CSF
 

@@ -1,10 +1,22 @@
 # BOLD–CSF coupling in resting-state fMRI
 
-Compute lagged correlations between the mean gray-matter BOLD signal and a cerebrospinal fluid (CSF) signal from the same fMRI run. This standalone research example illustrates the signal processing and censoring used in a BOLD–CSF analysis. All demonstration data are synthetic.
+Compute lagged correlations between the mean gray-matter BOLD signal and a cerebrospinal fluid (CSF) signal from the same fMRI run. The acquired-data examples follow a resting-state scan from anatomical masks to a lag curve and reanalyze published sleep/wake recordings. A synthetic example checks whether the analysis recovers a known delay.
 
 I use this analysis in my glymphatic imaging research to study how the timing and strength of BOLD–CSF coupling relate to amyloid burden and cognition. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/bold-csf/)
 
-## Illustrated workflow
+## Resting-state MRI from anatomical masks to a lag curve
+
+[![Cortical gray matter and the fourth-ventricle sampling mask overlaid on the acquired resting-state functional MRI.](walkthrough/acquired/sampling-masks.png)](walkthrough/acquired/README.md)
+
+In one public baseline resting-state run, 753 of 760 analyzed frames passed motion screening. The lowest BOLD–CSF correlation was **−0.234 at −3.2 s**. With this repository’s sign convention, the CSF sample precedes the BOLD sample at that lag. At the available lag nearest +3 s, the correlation was **+0.098 at +3.2 s**. This conventional scan sampled the lower fourth ventricle above the acquisition edge. [Masks, time courses, motion and lag results](walkthrough/acquired/README.md) · [Source dataset](https://doi.org/10.18112/openneuro.ds006623.v1.0.0)
+
+## Coupling in published sleep and wake recordings
+
+[![Median measured BOLD–CSF and negative-derivative–CSF lag curves for the released sleep and wake segments.](walkthrough/sleep-wake/sleep-wake-coupling.png)](walkthrough/sleep-wake/README.md)
+
+Fultz and colleagues used an acquisition designed to detect CSF inflow at the fourth ventricle. Applying this repository’s analysis to all 176 sleep and 45 wake segments gave a sleep median BOLD–CSF curve with a minimum of **−0.707 at −3.0 s**. Each segment contributes equally to the curves. [State curves, data and reproduction steps](walkthrough/sleep-wake/README.md) · [Published signals](https://doi.org/10.6084/m9.figshare.9992054.v1)
+
+## Illustrated synthetic workflow
 
 Follow a synthetic 4-D fMRI scan from gray-matter and inferior CSF masks through voxel standardization, filtering, motion censoring and the final lag estimate. [Read the five-step walkthrough](walkthrough/README.md)
 

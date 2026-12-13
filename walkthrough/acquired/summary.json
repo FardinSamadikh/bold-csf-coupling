@@ -1,0 +1,67 @@
+{
+  "bold": {
+    "r": -0.2341671724915491,
+    "lag_s": -3.2,
+    "pairs": 742,
+    "window_edge": false
+  },
+  "negative_derivative": {
+    "r": 0.24955084360189975,
+    "lag_s": 0.8,
+    "pairs": 746,
+    "window_edge": false
+  },
+  "fixed_nearest_3s": {
+    "lag_s": 3.2,
+    "r": 0.098229196396838,
+    "pairs": 742
+  },
+  "spatial": {
+    "grid": [
+      44,
+      56,
+      26
+    ],
+    "spacing_mm": [
+      3.437999963760376,
+      3.437999963760376,
+      6.0
+    ],
+    "native_grid": [
+      64,
+      64,
+      21
+    ],
+    "subvoxel_samples": [
+      5,
+      5,
+      7
+    ],
+    "cortical_voxels": 6189,
+    "full_ventricle_voxels": 16,
+    "selected_ventricle_voxels": 11,
+    "mask_overlap_voxels": 0,
+    "bottom_slice_selected": 0,
+    "native_slice_range": [
+      1.5849981182867872,
+      2.730717925312712
+    ],
+    "mean_ventricle_fraction": 0.7958441558441559,
+    "ref_alignment_intensity_r": 0.8632959398896823
+  },
+  "tr_s": 0.8,
+  "input_frames": 770,
+  "initial_frames_removed": 10,
+  "frames": 760,
+  "good_frames": 753,
+  "good_duration_s": 602.4,
+  "excluded_by_motion": 7,
+  "fd_threshold_mm": 0.3,
+  "minimum_pairs": 50,
+  "max_fd_mm": 0.3975687,
+  "mean_fd_mm": 0.11713611214407893,
+  "gm_csf_voxels": [
+    6189,
+    11
+  ]
+}

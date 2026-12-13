@@ -1,0 +1,42 @@
+{
+  "bold.nii.gz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_space-T1w_desc-preproc_bold.nii.gz?versionId=y9PTZdNwp_.XFTyrloNOMzjR14wmXN0z",
+    "sha256": "f1c10214cafcd9463f412e2ec51955276c88d309205f834b2dde23af6c18ce76"
+  },
+  "bold.json": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_space-T1w_desc-preproc_bold.json?versionId=u8AE9R2RD79e1wmSx1zLfNTHIisn09Ta",
+    "sha256": "3cf983b4f055a5eeda8be0c66af3b4766776baf19eb7f6787ab38e2740e00f45"
+  },
+  "ref.nii.gz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_space-T1w_boldref.nii.gz?versionId=17EQKXSfd1CPv.eRZ2bDb3odez.YOWhz",
+    "sha256": "a0cfe1e2eb2546598390fc804803831ef13982b432a5637d0e4848283426665c"
+  },
+  "mask.nii.gz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_space-T1w_desc-brain_mask.nii.gz?versionId=n7K_yNAb_3V9uSRXPp2o65eLjmZ2eDNR",
+    "sha256": "63256906c31ec4488ec6a51d5dc4d13eee07bdc581ba8d39a4622a93fa031ef5"
+  },
+  "motion.tsv": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_desc-confounds_timeseries.tsv?versionId=OVZtvIhDhF4GvDQks.IQnuk00Jzu..kB",
+    "sha256": "e228bb422f8f0b2f8f1d67a425f51ec8ce4ba1b1859a18eab180c06ee85f67eb"
+  },
+  "native.nii.gz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_desc-hmc_boldref.nii.gz?versionId=CBVmXOrp_NteYRuYevuh0c6AHYcr2HqU",
+    "sha256": "785eae5f86c7a63cfca3a9b65e218b407c293239e59153df8de2b86826cc3552"
+  },
+  "epixfm.txt": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/func/sub-02_task-rest_run-1_from-boldref_to-T1w_mode-image_desc-coreg_xfm.txt?versionId=H8Z9OK3PYRytIxYCxW6SJw.g3Y3zoRQ.",
+    "sha256": "6b69b7e4fcadf7169302dfd57ead3f029bbbe8b7354c0e42b6d8882b5d5162d8"
+  },
+  "fsxfm.txt": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/anat/sub-02_from-fsnative_to-T1w_mode-image_xfm.txt?versionId=lVB9EnAXJZbTJ1TrVZeB7tp_JZAc78Rc",
+    "sha256": "cd5d0203fb84e22ccf158586ede285d6afae21506936a4faf8ef75b21bbacd6f"
+  },
+  "aseg.mgz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/sourcedata/freesurfer/sub-02/mri/aseg.mgz?versionId=bkq4KrbVryEnOkwoYzcc5AkhlKxpyDST",
+    "sha256": "4e1417346a149c30a1aea18ad0b3e8169c007ce484238e880a9e26b55a897c46"
+  },
+  "anat.nii.gz": {
+    "url": "https://s3.amazonaws.com/openneuro.org/ds006623/derivatives/fmriprep_output/sub-02/anat/sub-02_desc-preproc_T1w.nii.gz?versionId=.Id_061T0KRAj1qLujtLYCDOuGPsMayF",
+    "sha256": "3128a3b5286b113c01a66e2c19fabc644e46193ada809b42966cc9304a53d626"
+  }
+}
