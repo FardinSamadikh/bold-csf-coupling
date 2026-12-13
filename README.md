@@ -4,6 +4,21 @@ Compute lagged correlations between the mean gray-matter BOLD signal and a cereb
 
 I use this analysis in my glymphatic imaging research to study how the timing and strength of BOLD–CSF coupling relate to amyloid burden and cognition. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/bold-csf/)
 
+## Recovering a known delay
+
+The synthetic CSF trace is an inverted copy of BOLD delayed by five frames. At 0.607 seconds per frame, that gives an expected lag of **+3.035 seconds**. The analysis recovered this lag with **r = −0.99935** across **338 usable frame pairs**. Swapping the input order moved the minimum to **−3.035 seconds**.
+
+![Synthetic BOLD and CSF traces with two shaded censor intervals, followed by lag curves with minima at +3.035 seconds for BOLD then CSF and −3.035 seconds when the inputs are reversed.](figures/synthetic-delay.png)
+
+The upper panel shows an excerpt of the filtered traces. The lower panel uses all 395 frames in the 240-second analysis window, with 351 retained frames available for pairing. Both endpoints must pass the censor mask at each lag. This example checks timing, sign and pair counting in a constructed signal. Physiological interpretation requires measured fMRI signals and assessment of motion and CSF sampling.
+
+The [lag-curve CSV](figures/synthetic-lag-curve.csv) contains the correlation and pair count at every tested lag for both input orders. To regenerate the figure and CSV from the repository root, run:
+
+```sh
+python -m pip install -r requirements.txt "matplotlib>=3.7,<4"
+python plot_synthetic_delay.py
+```
+
 ## Run the example
 
 Use Python 3.9 or later. Run these commands from this directory.
