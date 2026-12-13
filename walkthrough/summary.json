@@ -1,0 +1,28 @@
+{
+  "bold": {
+    "r": -0.9917761045196402,
+    "lag_s": 3.035,
+    "pairs": 339,
+    "window_edge": false
+  },
+  "negative_derivative": {
+    "r": 0.863932960356089,
+    "lag_s": 7.284,
+    "pairs": 325,
+    "window_edge": false
+  },
+  "fixed_nearest_3s": {
+    "lag_s": 3.035,
+    "r": -0.9917761045196402,
+    "pairs": 339
+  },
+  "tr_s": 0.607,
+  "frames": 395,
+  "good_frames": 355,
+  "good_duration_s": 215.48499999999999,
+  "minimum_pairs": 50,
+  "gm_csf_voxels": [
+    3519,
+    72
+  ]
+}

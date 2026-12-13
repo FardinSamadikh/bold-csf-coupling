@@ -4,6 +4,12 @@ Compute lagged correlations between the mean gray-matter BOLD signal and a cereb
 
 I use this analysis in my glymphatic imaging research to study how the timing and strength of BOLD–CSF coupling relate to amyloid burden and cognition. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/bold-csf/)
 
+## Illustrated workflow
+
+Follow a synthetic 4-D fMRI scan from gray-matter and inferior CSF masks through voxel standardization, filtering, motion censoring and the final lag estimate. [Read the five-step walkthrough](walkthrough/README.md)
+
+[![Synthetic fMRI phantom with a cortical gray-matter shell and an inferior CSF sampling channel shown in sagittal and axial sections.](walkthrough/01-masks.png)](walkthrough/README.md)
+
 ## Recovering a known delay
 
 The synthetic CSF trace is an inverted copy of BOLD delayed by five frames. At 0.607 seconds per frame, that gives an expected lag of **+3.035 seconds**. The analysis recovered this lag with **r = −0.99935** across **338 usable frame pairs**. Swapping the input order moved the minimum to **−3.035 seconds**.
