@@ -26,12 +26,12 @@ The resting-state example shows how to extract both regional signals from a 4-D 
 
 ## Reproduce
 
-From the repository root, download the versioned file, then run the analysis. The script checks the file’s SHA-256, calls the same filtering and lag functions as the main workflow, and writes the figure and numerical table.
+From the repository root, run the following with Python 3.9 or later.
 
 ```sh
-python -m pip install -r requirements.txt matplotlib
-curl -fL https://ndownloader.figshare.com/files/18238595 -o sleepdata.mat
-python walkthrough/sleep-wake/measure.py sleepdata.mat run/sleep-wake
+python3 run_example.py
 ```
+
+This command retrieves the authors' versioned data, verifies its SHA-256, computes every within-segment lag curve and writes `run/example/sleep-wake/sleep-wake-coupling.png` and `state-curves.csv`. It also reconstructs the acquired resting-state MRI example. Subsequent runs reuse the downloaded inputs. [Resting-state masks and methods](../acquired/README.md)
 
 The data authors are Nina Fultz, Giorgio Bonmassar, Kawin Setsompop, Robert Stickgold, Bruce Rosen, Jonathan Polimeni and Laura Lewis. Fardin Sk Mehr’s repository applies its own signal processing, summarizes the segments by state, and plots the resulting curves. The input signals and this derived figure and table are available under CC BY 4.0. [Source data](https://doi.org/10.6084/m9.figshare.9992054.v1) · [License record](https://api.datacite.org/dois/10.6084/m9.figshare.9992054.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Analysis code](measure.py)

@@ -80,6 +80,13 @@ class CouplingTests(unittest.TestCase):
             self.assertEqual(counts, [2, 1])
             np.testing.assert_allclose(x_hat, (x-x.mean())/x.std(), atol=5e-6)
             np.testing.assert_allclose(y_hat, (y-y.mean())/y.std(), atol=5e-6)
+            cropped_x, cropped_y, counts = extract_nifti(
+                root / "bold.nii", root / "gm.nii", root / "csf.nii", tr, discard=10)
+            self.assertEqual(counts, [2, 1])
+            for observed, original in [(cropped_x, x), (cropped_y, y)]:
+                after_discard = original[10:]
+                np.testing.assert_allclose(observed, (after_discard - after_discard.mean()) / after_discard.std(),
+                                           atol=5e-6)
             with self.assertRaisesRegex(ValueError, "time spacing"):
                 extract_nifti(root / "bold.nii", root / "gm.nii", root / "csf.nii", 1)
             with self.assertRaisesRegex(ValueError, "overlap"):

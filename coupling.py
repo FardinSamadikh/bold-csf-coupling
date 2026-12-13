@@ -81,7 +81,7 @@ def summarize(rows, tr):
     return summary
 
 
-def extract_nifti(image_path, gm_mask, csf_mask, tr):
+def extract_nifti(image_path, gm_mask, csf_mask, tr, discard=0):
     """Standardize each usable voxel across time, then average within each ROI."""
     import nibabel as nib
 
@@ -106,11 +106,13 @@ def extract_nifti(image_path, gm_mask, csf_mask, tr):
     if np.any(masks[0] & masks[1]):
         raise ValueError("Gray matter and CSF masks overlap.")
 
-    frames = image.shape[3]
+    if discard < 0 or discard >= image.shape[3]:
+        raise ValueError("Initial-volume discard must leave at least one frame.")
+    frames = image.shape[3] - discard
     voxels = [np.empty((int(m.sum()), frames), dtype=np.float32) for m in masks]
     for start in range(0, frames, 16):
         span = slice(start, min(start + 16, frames))
-        chunk = np.asarray(image.dataobj[..., span], dtype=np.float32)
+        chunk = np.asarray(image.dataobj[..., slice(discard + span.start, discard + span.stop)], dtype=np.float32)
         for samples, mask in zip(voxels, masks):
             samples[:, span] = chunk[mask]
 

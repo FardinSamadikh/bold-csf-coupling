@@ -38,13 +38,15 @@ For an acquisition intentionally positioned to detect inflow, the companion exam
 
 ## Reproduce the results
 
-Run from the repository root. The first command below that calls the core program uses the included measured traces and works offline after dependency installation. The last command downloads the ten versioned source files (about 160 MB), verifies their SHA-256 hashes, and rebuilds the two masks, time series, statistics and figures. The full run also needs working space for the uncompressed fMRI time series. [Source URLs and hashes](inputs.json) · [Reanalysis script](measure.py)
+From the repository root, run the following with Python 3.9 or later.
 
 ```sh
-python -m pip install -r requirements.txt matplotlib
-python coupling.py --traces walkthrough/acquired/traces.csv --tr-seconds 0.8 --out run/replayed
-python walkthrough/acquired/measure.py --cache run/inputs --download --output run/acquired
+python3 run_example.py
 ```
+
+This command downloads and verifies the ten source files, builds both masks on the acquired functional grid, then regenerates all traces, statistics and figures in `run/example/resting-state/`. Open `sampling-masks.png` there for the anatomical overlay. The same command processes the released sleep/wake signals. The first run requires internet access and about 1 GB of disk space for the environment, input files and temporary uncompressed series. Subsequent runs reuse the verified downloads in `.example-cache/`. [Source URLs and hashes](inputs.json) · [Sampling code](geometry.py) · [Reanalysis script](measure.py)
+
+For your own motion-corrected fMRI and aligned T1 MRI, the same entry point can generate anatomical labels and functional sampling masks locally in a single run. [Personal MRI instructions](../../README.md#run-your-own-mri)
 
 The published analysis used NumPy, NiBabel, SciPy and Matplotlib. An independent reconstruction from the source images reproduced both voxel masks, the 760 frame-level traces and flags, and both correlation curves and counts at all 25 lags.
 

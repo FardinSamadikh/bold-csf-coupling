@@ -23,10 +23,10 @@ def ink(ax):
     ax.set_axisbelow(True)
 
 
-def heading(fig, title, sub):
+def heading(fig, title, sub, credit=None):
     fig.text(.07,.94,title,weight="bold",fontsize=19,color=INK)
     fig.text(.07,.884,sub,fontsize=10.5,color=LIGHT)
-    fig.text(.07,.022,CREDIT,fontsize=8,color=LIGHT)
+    fig.text(.07,.022,CREDIT if credit is None else credit,fontsize=8,color=LIGHT)
 
 
 def layer(ax, mask, color, alpha):
@@ -85,12 +85,12 @@ def draw_anatomy(cache, ref, brain, cortex, csf, output):
     plt.close(fig)
 
 
-def draw_traces(gm,csf,filtered_gm,filtered_csf,fd,good,tr,limit,output):
+def draw_traces(gm,csf,filtered_gm,filtered_csf,fd,good,tr,limit,output,credit=None,discard=10):
     t = np.arange(len(gm))*tr
     fig,axs = plt.subplots(3,1,figsize=(11,7.5),gridspec_kw={"height_ratios":[1,1,.72]})
     fig.subplots_adjust(left=.085,right=.96,bottom=.11,top=.81,hspace=.80)
     heading(fig,"Measured cortical BOLD and ventricular signals",
-            "First 120 s after initial-volume removal · the motion panel covers the entire run")
+            "First 120 s after initial-volume removal · the motion panel covers the entire run", credit)
     excerpt = t<120
     for ax,(a,b,title) in zip(axs[:2],[(gm,csf,"Unfiltered regional means"),
                                        (filtered_gm,filtered_csf,"After detrending and 0.01–0.10 Hz filtering")]):
@@ -100,26 +100,32 @@ def draw_traces(gm,csf,filtered_gm,filtered_csf,fd,good,tr,limit,output):
         ax.set_title(title,loc="left",fontsize=11,weight="bold")
         ax.legend(loc="upper right",frameon=False,ncol=2,fontsize=8)
         ink(ax)
-    axs[2].plot(t,fd,color=GM,lw=.8)
-    axs[2].axhline(limit,ls="--",color=LIGHT,lw=.9)
-    axs[2].scatter(t[~good],fd[~good],s=19,color=CSF,zorder=4,label="Censored")
-    axs[2].set(xlim=(0,t[-1]),ylabel="FD (mm)",xlabel="Seconds after the first 10 volumes")
+    if np.isfinite(fd).any():
+        axs[2].plot(t,fd,color=GM,lw=.8)
+        axs[2].axhline(limit,ls="--",color=LIGHT,lw=.9)
+        axs[2].scatter(t[~good],fd[~good],s=19,color=CSF,zorder=4,label="Censored")
+        axs[2].legend(loc="upper right",frameon=False,fontsize=8)
+    else:
+        axs[2].text(.5, .5, "No framewise displacement values available", transform=axs[2].transAxes,
+                    ha="center", va="center", backgroundcolor="white", zorder=5)
+    axs[2].set(xlim=(0,t[-1]),ylabel="FD (mm)",xlabel=f"Seconds after the first {discard} volumes")
     axs[2].set_title("Framewise displacement across the run",loc="left",fontsize=11,weight="bold")
-    axs[2].legend(loc="upper right",frameon=False,fontsize=8)
     ink(axs[2])
     fig.savefig(output/"measured-traces.png",dpi=150,facecolor="white")
     plt.close(fig)
 
 
-def draw_lags(rows,summary,output):
+def draw_lags(rows,summary,output,credit=None):
     lags = np.array([r["lag_s"] for r in rows])
     fig,(ax,ax2) = plt.subplots(2,1,figsize=(9.5,6.3),sharex=True,gridspec_kw={"height_ratios":[3,1]})
     fig.subplots_adjust(left=.12,right=.95,bottom=.14,top=.80,hspace=.22)
     heading(fig,"Which signal leads in this run?",
-            "Positive lag pairs a cortical sample with a later fourth-ventricle sample")
+            "Positive lag pairs a cortical sample with a later fourth-ventricle sample", credit)
     for name,color,label in [("bold",GM,"Cortical BOLD"),("negative_derivative",CSF,"Negative BOLD derivative")]:
         ax.plot(lags,[r[name+"_r"] for r in rows],color=color,marker=".",lw=1.7,label=label)
         selected = summary[name]
+        if selected is None:
+            continue
         ax.scatter([selected["lag_s"]],[selected["r"]],s=70,facecolors="white",edgecolors=color,lw=1.6,zorder=4)
     ax.axhline(0,color=LIGHT,lw=.8)
     ax.axvline(0,color=LIGHT,lw=.7,ls="--")

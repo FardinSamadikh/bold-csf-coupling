@@ -25,6 +25,24 @@ def same_grid(image, ref):
     return image.shape[:3] == ref.shape and np.allclose(image.affine, ref.affine, rtol=0, atol=1e-4)
 
 
+def sample_tissues(shape, anatomy, voxel_transform):
+    """Majority anatomical label occupancy in each EPI voxel, including oblique grids."""
+    voxels = np.indices(shape).reshape(3, -1).T
+    centers = nib.affines.apply_affine(voxel_transform, voxels)
+    labels = np.asarray(anatomy.dataobj)
+    cortex_count = np.zeros(shape, dtype=np.uint16)
+    ventricle_count = np.zeros_like(cortex_count)
+    samples = (5, 5, 7)
+    offsets = [(np.arange(n) + 0.5) / n - 0.5 for n in samples]
+    for offset in product(*offsets):
+        coords = (centers + voxel_transform[:3, :3] @ offset).T
+        inside = map_coordinates(labels, coords, order=0, mode="constant").reshape(shape)
+        cortex_count += (inside == 3) | (inside == 42)
+        ventricle_count += inside == 15
+    threshold = int(np.ceil(np.prod(samples) / 2))
+    return cortex_count >= threshold, ventricle_count >= threshold, ventricle_count, samples
+
+
 def select(cache, output):
     ref = nib.load(cache / "ref.nii.gz")
     mask = nib.load(cache / "mask.nii.gz")
@@ -37,22 +55,11 @@ def select(cache, output):
     brain = np.asarray(mask.dataobj) > 0
     voxels = np.indices(ref.shape).reshape(3, -1).T
     to_aseg = np.linalg.inv(aseg.affine) @ itk_pull(cache / "fsxfm.txt") @ ref.affine
-    centers = nib.affines.apply_affine(to_aseg, voxels)
-    labels = np.asarray(aseg.dataobj)
-    cortex_count = np.zeros(ref.shape, dtype=np.uint16)
-    ventricle_count = np.zeros_like(cortex_count)
-    samples = (5, 5, 7)
-    offsets = [(np.arange(n) + 0.5) / n - 0.5 for n in samples]
-    for offset in product(*offsets):
-        coords = (centers + to_aseg[:3, :3] @ offset).T
-        inside = map_coordinates(labels, coords, order=0, mode="constant").reshape(ref.shape)
-        cortex_count += (inside == 3) | (inside == 42)
-        ventricle_count += inside == 15
-    threshold = int(np.ceil(np.prod(samples) / 2))
-    cortex = brain & (cortex_count >= threshold)
+    cortex, ventricle, ventricle_count, samples = sample_tissues(ref.shape, aseg, to_aseg)
+    cortex &= brain
+    ventricle &= brain
     to_native = np.linalg.inv(native.affine) @ itk_pull(cache / "epixfm.txt") @ ref.affine
     native_z = nib.affines.apply_affine(to_native, voxels)[:, 2].reshape(ref.shape)
-    ventricle = brain & (ventricle_count >= threshold)
     csf = ventricle & (native_z >= -0.5) & (native_z < 3.5)
     if not cortex.any() or not csf.any() or (cortex & csf).any():
         raise ValueError("Empty or overlapping sampling masks")

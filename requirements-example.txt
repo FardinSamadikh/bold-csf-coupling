@@ -1,0 +1,4 @@
+-r requirements.txt
+matplotlib>=3.7,<4
+# The last NumPy 2.0 wheel for CPython 3.9 on Apple silicon emits false BLAS exceptions.
+numpy<2; python_version == "3.9" and platform_system == "Darwin" and platform_machine == "arm64"
