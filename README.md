@@ -1,2 +1,40 @@
-# bold-csf-coupling
-Brain glymphatic system imaging: measure lagged coupling between gray-matter BOLD and ventricular CSF signals in resting-state fMRI.
+# BOLD–CSF coupling in resting-state fMRI
+
+Compute lagged correlations between the mean gray-matter BOLD signal and a cerebrospinal fluid (CSF) signal from the same fMRI run. This standalone research example illustrates the signal processing and censoring used in a BOLD–CSF analysis. All demonstration data are synthetic.
+
+I use this analysis in my glymphatic imaging research to study how the timing and strength of BOLD–CSF coupling relate to amyloid burden and cognition. [Research project and methods guide](https://fardinsamadikh.github.io/assets/research-code/bold-csf/)
+
+## Run the example
+
+Use Python 3.9 or later. Run these commands from this directory.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v test_coupling
+python test_coupling.py --write-example synthetic.csv
+python coupling.py --traces synthetic.csv --tr-seconds 0.607 --window-seconds 240 --out example
+```
+
+After dependency installation the example and tests run offline. The example generates an inverted CSF signal five frames after BOLD. In `example/summary.json`, the BOLD minimum occurs at **+3.035 seconds**. The optional 240-second window retains the first 395 frames at this TR. `curve.csv` contains each signed lag, Pearson correlation and count of usable frame pairs for both signal comparisons.
+
+## Use your own input
+
+Give the program one unfiltered value per frame in a CSV with the header `bold,csf,good_frame`. Use 1 for a retained frame and 0 for a censored frame. All rows must be present in their original, regular time order. Alternatively, supply a 4-D NIfTI and two nonoverlapping, binary masks aligned to the same voxel grid.
+
+```sh
+python coupling.py --fmri bold.nii.gz --gm-mask cortical_gray_matter.nii.gz \
+    --csf-mask inferior_csf.nii.gz --good-frames keep.txt \
+    --tr-seconds 0.607 --out run_results
+```
+
+For the NIfTI example, supply a motion-corrected run after initial-volume removal and a headerless `keep.txt` containing one 0 or 1 for every volume. Specify TR in seconds. The program checks it against the header when the NIfTI declares supported time units. Inspect registration, gray-matter coverage, the CSF mask and the inferior acquisition boundary separately. The sampled CSF region changes the physiological interpretation of the curve.
+
+## Signal processing
+
+1. Within each mask, standardize each voxel’s time course using its full-run mean and population standard deviation. Exclude voxels with nonfinite samples or a standard deviation at or below 1e-8. Average the standardized traces across surviving voxels. The optional analysis window truncates these ROI traces after voxel standardization.
+2. Linearly detrend each complete ROI trace, then apply a second-order Butterworth bandpass from 0.01 to 0.10 Hz in both directions. Filtering requires finite samples. Censored frames stay in place during filtering, so a motion artifact can influence neighboring filtered samples.
+3. At lag `k` frames, compare `BOLD[i]` with `CSF[i + k]`. A positive lag means CSF follows BOLD. Keep each pair only if both original endpoints pass the supplied censor mask. Dropping frames before pairing changes their physical time separation.
+4. Repeat with the negative time derivative of filtered BOLD in signal units per second. Compute the derivative on the regular timeline before applying the endpoint mask. The derivative and the filter can therefore depend on neighboring frames.
+5. Evaluate every integer-frame lag within ±10 seconds. Require 50 usable pairs and nonzero sample variance at each lag. The summary reports the minimum BOLD correlation, maximum negative-derivative correlation, and BOLD correlation nearest +3 seconds. It records an edge flag for extrema at either end of the search. Tied extrema within 1e-12 use the earliest lag. Unavailable correlations are blank in the CSV and null in JSON.
+
+The original analysis also screened motion and scan duration before comparing participants. This example accepts a supplied censor mask and reports usable duration. It provides within-run descriptive measurements. Estimating between-participant effects, assessing motion quality and validating a CSF inflow interpretation require additional analysis.
