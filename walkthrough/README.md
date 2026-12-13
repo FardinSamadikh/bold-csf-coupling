@@ -4,6 +4,8 @@ This guide runs the repository’s NIfTI command on a geometric phantom. It take
 
 ## 1. Select cortical gray matter and inferior CSF
 
+For comparison with the phantom, my portfolio’s study figure shows the native BOLD image, the cortical gray-matter and fourth-ventricle masks, and the extracted time courses. [See the study workflow on MRI](https://fardinsamadikh.github.io/assets/research/bold-csf-workflow.png)
+
 ![Three phantom sections show the cortical gray-matter shell in turquoise and an inferior CSF channel in orange. The lowest axial slice contains the CSF sampling region.](01-masks.png)
 
 The input has 34 × 38 × 25 voxels, 2.5 mm isotropic spacing, 420 frames and a repetition time (TR) of 0.607 s. The outer shell models a cortical gray-matter (GM) mask. A small channel reaching the bottom of the image models an inferior CSF sampling region. The backdrop is generated anatomy. The simple geometry makes slice location, mask support and overlap easy to inspect.
